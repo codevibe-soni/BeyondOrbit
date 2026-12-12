@@ -2,28 +2,31 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "Explore", href: "#explore" },
-  { label: "Discoveries", href: "#explore" },
-  { label: "Research", href: "#research" },
-  { label: "About", href: "#about" },
+  { label: "Home", href: "/" },
+  { label: "Universe", href: "/universe" },
+  { label: "Solar System", href: "/solar-system" },
+  { label: "Missions", href: "/missions" },
+  { label: "Discoveries", href: "/discoveries" },
+  { label: "Research", href: "/research" },
+  { label: "AI Assistant", href: "/assistant" },
 ];
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-800/70 bg-[#050816]/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-slate-800/70 bg-[#050816]/85 backdrop-blur-md">
       <nav
         aria-label="Primary navigation"
-        className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8"
+        className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8"
       >
-        {/* Brand Logo */}
         <Link
-          href="#home"
-          className="flex items-center gap-2.5 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+          href="/"
+          className="flex min-h-[44px] items-center gap-2.5 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
         >
           <svg
             width="32"
@@ -60,36 +63,36 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Links */}
-        <div className="hidden items-center gap-8 md:flex">
-          {navLinks.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className="rounded-md px-1 py-0.5 text-sm font-medium text-slate-300 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-            >
-              {link.label}
-            </Link>
-          ))}
+        <div className="hidden items-center gap-6 lg:flex">
+          {navLinks.map((link) => {
+            const isActive =
+              link.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`rounded-md px-1.5 py-1 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                  isActive
+                    ? "text-sky-400"
+                    : "text-slate-300 hover:text-white"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </div>
 
-        {/* Desktop CTA */}
-        <div className="hidden md:block">
-          <Link
-            href="#explore"
-            className="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-sky-500 to-purple-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:from-sky-400 hover:to-purple-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050816]"
-          >
-            Get Started
-          </Link>
-        </div>
-
-        {/* Mobile Menu Toggle */}
+        {/* Mobile Menu Toggle (>= 44px touch target) */}
         <button
           type="button"
           onClick={() => setMobileMenuOpen((prev) => !prev)}
           aria-expanded={mobileMenuOpen}
           aria-controls="mobile-navigation"
           aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="inline-flex items-center justify-center rounded-lg border border-slate-700/80 p-2 text-slate-300 transition hover:bg-slate-800/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 md:hidden"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-slate-700/80 p-2 text-slate-300 transition hover:bg-slate-800/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 lg:hidden"
         >
           {mobileMenuOpen ? (
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -103,30 +106,31 @@ export default function Navbar() {
         </button>
       </nav>
 
-      {/* Mobile Dropdown Menu */}
+      {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div
           id="mobile-navigation"
-          className="border-t border-slate-800/70 bg-[#050816]/95 px-4 pb-5 pt-3 md:hidden"
+          className="border-t border-slate-800/70 bg-[#050816]/95 px-4 pb-5 pt-3 lg:hidden"
         >
-          <div className="flex flex-col space-y-2">
-            {navLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg px-3 py-2 text-base font-medium text-slate-300 transition hover:bg-slate-800/60 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-              >
-                {link.label}
-              </Link>
-            ))}
-            <Link
-              href="#explore"
-              onClick={() => setMobileMenuOpen(false)}
-              className="mt-2 inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-sky-500 to-purple-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:from-sky-400 hover:to-purple-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-            >
-              Get Started
-            </Link>
+          <div className="flex flex-col space-y-1">
+            {navLinks.map((link) => {
+              const isActive =
+                link.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`flex min-h-[44px] items-center rounded-lg px-3 py-2 text-base font-medium transition hover:bg-slate-800/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                    isActive ? "bg-slate-800/50 text-sky-400" : "text-slate-300 hover:text-white"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </div>
         </div>
       )}

@@ -34,3 +34,24 @@ body {
     radial-gradient(1px 1px at 75% 55%, rgba(255, 255, 255, 0.3), transparent),
     radial-gradient(1.5px 1.5px at 88% 35%, rgba(192, 132, 252, 0.45), transparent);
 }
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-ring {
+  animation-name: orbit-spin;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring {
+    animation: none !important;
+  }
+}
