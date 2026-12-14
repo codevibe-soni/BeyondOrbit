@@ -44,7 +44,7 @@ interface AsteroidDetail extends AsteroidItem {
 type SortKey = "date" | "distance" | "diameter" | "velocity";
 
 const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+  process.env.NEXT_PUBLIC_API_URL || "https://beyondorbit.onrender.com";
 
 function getTodayDateString(): string {
   return new Date().toISOString().split("T")[0];
