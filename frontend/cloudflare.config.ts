@@ -13,6 +13,7 @@ export default defineConfig({
     env: {
       ASSETS: bindings.assets(),
       IMAGES: bindings.images(),
+      NEXT_PUBLIC_API_URL: bindings.text("https://beyondorbit.onrender.com"),
     },
   }),
 });
